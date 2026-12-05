@@ -101,3 +101,17 @@ if __name__ == "__main__":
         analyse("Samsung", samsung, FX_KRW),
     ]).set_index("Company")
     print(df.T) #set to transpose to read in terminal better
+
+
+#html output 
+caption = f"{YEAR} Valuation Metrics Comparison (Sourced from yfinance)"
+caption_html = f"<caption style='caption-side: top; text-align: center; font-weight: bold; font-size: 1.2em;'>{caption}</caption>"
+html_table = df.to_html()
+html_table = html_table.replace('<table border="1" class="dataframe">',
+                                f'<table border="1" class="dataframe">{caption_html}')
+ 
+html_path = f"valuation_metrics_{YEAR}.html"
+with open(html_path, "w") as f:
+    f.write(html_table)
+ 
+webbrowser.open("file://" + os.path.realpath(html_path)
